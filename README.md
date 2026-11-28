@@ -232,7 +232,9 @@ azure-cloud-security-lab/
 |-- docs/
 |   |-- ARCHITECTURE.md
 |   |-- SECURITY_REVIEW.md
-|   `-- NEXT_STEPS.md
+|   |-- NEXT_STEPS.md
+|   |-- EVIDENCE_INDEX.md
+|   `-- evidence/ (20 redacted PNG screenshots)
 |
 |-- associations.tf
 |-- imports.tf
@@ -265,6 +267,7 @@ azure-cloud-security-lab/
 | `docs/ARCHITECTURE.md` | Detailed architecture and validation scope |
 | `docs/SECURITY_REVIEW.md` | Security assessment documentation |
 | `docs/NEXT_STEPS.md` | Project continuation and operational notes |
+| `docs/EVIDENCE_INDEX.md` | Curated, redacted screenshots and evidence limits |
 
 ## 8. Local Validation
 
@@ -335,9 +338,17 @@ The project has produced evidence covering:
 - Successful Checkov security scanning.
 - Checkov security gate enforcement.
 
-Screenshots are retained separately until reviewed and redacted for public publication.
+**[Explore the full evidence register — 20 curated, redacted screenshots](docs/EVIDENCE_INDEX.md)**
 
-Sensitive identifiers, private email addresses, and credentials must not appear in public evidence.
+### Selected visual evidence
+
+| Segmented subnets | App NSG least-privilege rules | Enforced Checkov security gate |
+| --- | --- | --- |
+| [![Three Azure subnets with subnet-level NSGs](docs/evidence/03-vnet-subnet-segmentation.png)](docs/evidence/03-vnet-subnet-segmentation.png) | [![Application NSG inbound security rules](docs/evidence/05-nsg-app-inbound-rules.png)](docs/evidence/05-nsg-app-inbound-rules.png) | [![Checkov GitHub Actions security gate](docs/evidence/20-checkov-enforced-security-gate.png)](docs/evidence/20-checkov-enforced-security-gate.png) |
+
+Additional screenshots cover **10 imported Terraform resources**, a **No changes** plan, Azure control-plane audit logs, Azure Policy findings and a Network Watcher compliance reassessment. The [evidence register](docs/EVIDENCE_INDEX.md) documents each screenshot and the limits of what it proves.
+
+> **Privacy and accuracy:** All published screenshots are redacted or cropped to remove private account identifiers. The VNet still has an outstanding Azure DDoS Protection policy finding, and traffic reachability was not tested with VMs.
 
 ## 10. Known Limitations
 
