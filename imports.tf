@@ -1,9 +1,8 @@
-# REVIEW FIRST. This is intentionally NOT named imports.tf.
-# The resources listed here ALREADY exist in Azure. Do NOT run apply until
-# a human has checked every import and reviewed a complete terraform plan.
-# Copy imports.tf.example to imports.tf only when ready to import the live lab.
-# Terraform v1.5+ supports import blocks. The Azure subscription is supplied
-# through var.subscription_id in your local terraform.tfvars.
+# Azure Cloud Security Lab - Terraform Import History
+# 10 existing Azure resources were successfully imported into Terraform.
+# Resource IDs use variables to avoid exposing subscription identifiers.
+# Import blocks are retained as documentation of the migration to IaC.
+# Always review terraform plan before applying infrastructure changes.
 
 import {
   to = azurerm_virtual_network.cloudsec

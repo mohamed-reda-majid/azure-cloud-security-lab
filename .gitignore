@@ -17,5 +17,5 @@ override.tf.json
 *.key
 .env
 .env.*
-
+*.tfvars.json
 # Keep .terraform.lock.hcl in Git when Terraform creates it.
