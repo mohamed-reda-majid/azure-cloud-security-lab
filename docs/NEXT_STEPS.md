@@ -53,33 +53,21 @@ The main Azure network security foundation and DevSecOps automation have been im
 
 ## 2. Remaining Portfolio Tasks
 
-### Priority 1 - Evidence Organization
+### Completed - Evidence Organization
 
-Create a documentation evidence directory:
+On November 28, 2026, **20 curated, privacy-redacted screenshots** were added under `docs/evidence/`.
 
-`docs/evidence/`
+The evidence is indexed and explained in [`docs/EVIDENCE_INDEX.md`](EVIDENCE_INDEX.md), covering:
 
-Add selected screenshots covering:
+1. Azure resource inventory, VNet segmentation, NSG rules, and subnet associations.
+2. Terraform import results, state inventory, and a no-change plan.
+3. Azure Activity Log management-plane audit records.
+4. Azure Policy findings, regional Network Watcher, and reassessment results.
+5. An enforced Checkov security-gate run (17 passed, 0 failed).
 
-1. Azure network architecture.
-2. NSG rules and subnet associations.
-3. Terraform imports and no-change plan.
-4. Azure Activity Log audit records.
-5. Azure Policy compliance findings.
-6. Network Watcher verification.
-7. GitHub Actions Terraform CI.
-8. Checkov security scanning and security gate.
+The supplied captures were reviewed and cropped or irreversibly masked where needed to remove visible account details and identifiers. They are evidence of the **recorded configuration and tool outputs**, not proof of live network reachability, exhaustive security coverage, or complete compliance.
 
-Before committing screenshots:
-
-- Remove or redact subscription IDs.
-- Hide personal email addresses.
-- Hide credentials, tokens, and private keys.
-- Review browser tabs and visible account details.
-- Ensure screenshots accurately represent completed operations.
-- Do not label an untested control as validated.
-
-Only publish evidence that has been reviewed for sensitive information.
+A separate screenshot of a passing **Terraform CI workflow run** was not in the curated set. Confirm the latest Terraform CI and IaC Security Scan results directly in GitHub Actions before making the repository public.
 
 ### Priority 2 - Documentation Consistency
 
@@ -195,7 +183,7 @@ Do not perform cleanup until the final evidence review is complete.
 
 ## 6. Final Portfolio Deliverables
 
-The intended final deliverables are:
+The repository currently includes these portfolio deliverables:
 
 - Professional GitHub README.
 - Terraform infrastructure source code.

@@ -267,6 +267,7 @@ These services are not represented as deployed project components.
 - [x] Azure Policy findings reviewed.
 - [x] Network Watcher recommendation verified as compliant.
 - [x] Architecture documentation created.
+- [x] Published 20 redacted screenshots with descriptions in [`docs/EVIDENCE_INDEX.md`](EVIDENCE_INDEX.md).
 
 ### Outstanding
 
@@ -275,7 +276,6 @@ These services are not represented as deployed project components.
 - [ ] Validate network traffic logging and alerting.
 - [ ] Resolve or formally document the DDoS Protection policy exception.
 - [ ] Correct the existing resource tag typo through a reviewed change.
-- [ ] Publish redacted evidence screenshots.
 - [ ] Record resource cleanup after completing the lab.
 
 ## 12. Final Assessment
