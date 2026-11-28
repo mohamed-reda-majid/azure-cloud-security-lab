@@ -1,59 +1,210 @@
-# Next steps — Learn with the GUI, protect the existing lab
 
-## Right now (no commands needed)
+# Project Handover and Next Steps
 
-1. Extract the project ZIP.
-2. Open its folder in **VS Code**.
-3. Install **Microsoft Terraform** extension under Extensions.
-4. Open `network.tf` to see the VNet and subnet address ranges.
-5. Open `security_groups.tf` to see the exact inbound access and deny rules.
-6. Open `associations.tf` to see which NSG protects which subnet.
-7. Open `terraform.tfvars.example`; when you are ready to run checks, create a local copy named `terraform.tfvars` and replace the placeholder with the correct Azure subscription ID.
+## Azure Cloud Security Lab
 
-## Before connecting Terraform to Azure
+- **Last updated:** November 28, 2026
+- **Project type:** Cloud Security / DevSecOps Portfolio Lab
+- **Primary cloud:** Microsoft Azure
 
-- Confirm Azure CLI still shows the **Azure for Students** subscription.
-- Do not use **Apply** or **Destroy** buttons or commands.
-- Do not activate the `imports.tf.example` import plan until ready.
-- Decide whether to use the **Microsoft Terraform extension's export/import workflow** or the explicit Terraform import blocks. **Do not blend two different state files.**
-- Check that the 3 NSGs, 3 subnet CIDRs, VNet, and NSG associations still match Azure Portal exactly.
-- Check `docs/SECURITY_REVIEW.md` for known traffic and drift risks.
+## 1. Current Project Status
 
-## Later, with review and supervision
+The main Azure network security foundation and DevSecOps automation have been implemented.
 
-The explicit import template is `imports.tf.example` and covers:
+### Completed Infrastructure
 
-| Terraform address | Existing Azure object |
-| --- | --- |
-| `azurerm_virtual_network.cloudsec` | `vnet-majid-cloudsec` |
-| `azurerm_subnet.web` | `snet-web` |
-| `azurerm_subnet.app` | `snet-app` |
-| `azurerm_subnet.management` | `snet-management` |
-| `azurerm_network_security_group.web` | `nsg-majid-web` |
-| `azurerm_network_security_group.app` | `nsg-majid-app` |
-| `azurerm_network_security_group.management` | `nsg-majid-management` |
-| `azurerm_subnet_network_security_group_association.web` | Web NSG binding |
-| `azurerm_subnet_network_security_group_association.app` | App NSG binding |
-| `azurerm_subnet_network_security_group_association.management` | Management NSG binding |
+- [x] Azure Resource Group.
+- [x] Azure Virtual Network.
+- [x] Web subnet.
+- [x] Application subnet.
+- [x] Management subnet.
+- [x] Three Network Security Groups.
+- [x] Three subnet-NSG associations.
+- [x] Configured inbound SSH and HTTPS rules.
+- [x] Custom inbound lateral-traffic restrictions.
 
-The command-line vocabulary to learn later is small:
+### Completed Infrastructure as Code
 
-| Command | Meaning | Safe at this stage? |
-| --- | --- | --- |
-| `terraform fmt` | Format Terraform code | Yes; it edits only the Terraform text files |
-| `terraform init` | Download provider plugins and initialize a local working directory | Usually yes; do not configure a remote backend without review |
-| `terraform validate` | Check configuration structure | Yes, after init |
-| `terraform plan` | Show what Terraform would do | Read-only for Azure infrastructure, but it may create a local plan file and refresh state; inspect closely |
-| `terraform apply` | Make/import changes and save state | **Not yet**; requires an approved plan |
-| `terraform destroy` | Destroy managed infrastructure | **Never for this live lab without explicit approval** |
+- [x] Terraform configuration created.
+- [x] Ten existing Azure resources imported.
+- [x] Terraform state inventory verified.
+- [x] Terraform plan reported no changes.
+- [x] Terraform formatting validation passed.
+- [x] Terraform configuration validation passed.
+- [x] GitHub repository initialized.
+- [x] Terraform state and sensitive local files excluded from Git.
 
-**Safety note:** `terraform plan` **without imported state / imports configured** will propose new Azure resources even though identical names already exist. Do not treat that as an instruction to create them.
+### Completed DevSecOps
 
-## GitHub checklist
+- [x] GitHub Actions Terraform CI.
+- [x] Checkov Terraform security scanning.
+- [x] Checkov configured as a blocking security gate.
+- [x] Successful workflow executions.
+- [x] Verified Checkov result: 17 passed, 0 failed.
 
-- [ ] Include `README.md`, `.tf` files, and docs.
-- [ ] Review `terraform.tfvars` and secrets are excluded by `.gitignore`.
-- [ ] Do not commit `terraform.tfstate`, backups, plan files, `.terraform/`, SSH keys, `.env` or credentials.
-- [ ] Commit `.terraform.lock.hcl` **after** a safe `terraform init` generates it.
-- [ ] Add architecture and validation screenshots only after redacting sensitive information.
-- [ ] Add a truthful status, cost notes, and test evidence.
+### Completed Security Assessment
+
+- [x] Azure Activity Log reviewed.
+- [x] Azure Policy assessment documented.
+- [x] Network Watcher recommendation reported compliant.
+- [x] DDoS Protection finding documented.
+- [x] Architecture documentation created.
+- [x] Security Review updated.
+
+## 2. Remaining Portfolio Tasks
+
+### Priority 1 - Evidence Organization
+
+Create a documentation evidence directory:
+
+`docs/evidence/`
+
+Add selected screenshots covering:
+
+1. Azure network architecture.
+2. NSG rules and subnet associations.
+3. Terraform imports and no-change plan.
+4. Azure Activity Log audit records.
+5. Azure Policy compliance findings.
+6. Network Watcher verification.
+7. GitHub Actions Terraform CI.
+8. Checkov security scanning and security gate.
+
+Before committing screenshots:
+
+- Remove or redact subscription IDs.
+- Hide personal email addresses.
+- Hide credentials, tokens, and private keys.
+- Review browser tabs and visible account details.
+- Ensure screenshots accurately represent completed operations.
+- Do not label an untested control as validated.
+
+Only publish evidence that has been reviewed for sensitive information.
+
+### Priority 2 - Documentation Consistency
+
+Verify that these files describe the same project state:
+
+- `README.md`
+- `docs/ARCHITECTURE.md`
+- `docs/SECURITY_REVIEW.md`
+- `docs/NEXT_STEPS.md`
+
+The documentation should consistently distinguish between:
+
+- Deployed Azure resources.
+- Terraform-imported resources.
+- Automated configuration checks.
+- Azure Policy compliance findings.
+- Planned controls that were not deployed.
+- Network tests that were not performed.
+
+### Priority 3 - GitHub Portfolio Review
+
+Before making the repository public:
+
+- [ ] Verify `.gitignore`.
+- [ ] Verify no Terraform state files are tracked.
+- [ ] Verify no `terraform.tfvars` files are tracked.
+- [ ] Verify no subscription identifiers or credentials appear in committed source files.
+- [ ] Review screenshots for personal information.
+- [ ] Confirm README diagrams render correctly.
+- [ ] Confirm the two GitHub Actions workflows pass.
+- [ ] Confirm the repository contains no misleading security claims.
+
+## 3. Safe Terraform Commands
+
+These commands can be used for local configuration validation:
+
+```bash
+terraform init -backend=false
+terraform fmt -check -recursive
+terraform validate
+```
+
+### State Warning
+
+The original project imported ten existing resources into local Terraform state.
+
+The state file is not committed to Git.
+
+A fresh clone does not automatically contain that state.
+
+Do not assume that a successful `terraform validate` means the repository is ready to apply against a live Azure subscription.
+
+### Commands Requiring Special Care
+
+`terraform plan`
+
+Reviews proposed operations against the selected configuration and state. A fresh clone without the imported state can propose creating existing resources.
+
+`terraform apply`
+
+May create, modify, import, or otherwise change infrastructure. Use only after reviewing the target environment and complete plan.
+
+`terraform destroy`
+
+Deletes managed resources. Do not use against the existing Azure lab without an explicitly reviewed cleanup plan.
+
+## 4. Future Security Improvements
+
+Potential future work includes:
+
+### Network Testing
+
+Deploy temporary test workloads only when subscription restrictions permit.
+
+Validate SSH, HTTPS, denied lateral access, and outbound connectivity.
+
+### Network Monitoring
+
+Evaluate supported diagnostic logging, traffic monitoring, and alerting.
+
+### Outbound Security
+
+Review default outbound NSG rules and network routing.
+
+Consider explicit restrictions according to application requirements.
+
+### Governance
+
+Review the unresolved DDoS Protection recommendation.
+
+Correct the existing `Poject` tag typo through a separate Terraform change after reviewing the plan.
+
+### Advanced Azure Security
+
+Potential extensions include Azure Firewall, Azure Bastion, and additional monitoring services.
+
+These extensions have not been deployed in the current project.
+
+## 5. Azure Resource Cleanup
+
+After collecting and verifying all required portfolio evidence:
+
+1. Confirm that no additional testing is required.
+2. Preserve Terraform configuration and redacted screenshots.
+3. Review resources and dependencies inside `rg-majid-cloudsec-lab`.
+4. Decide whether the lab resources should be deleted.
+5. If cleanup is approved, remove the intended Azure resources through a reviewed procedure.
+6. Verify the result in Azure Portal and Cost Management.
+
+Deleting an Azure Resource Group is destructive and removes its contained resources.
+
+Do not perform cleanup until the final evidence review is complete.
+
+## 6. Final Portfolio Deliverables
+
+The intended final deliverables are:
+
+- Professional GitHub README.
+- Terraform infrastructure source code.
+- Terraform import history.
+- Azure network architecture diagrams.
+- Security Review.
+- GitHub Actions CI workflows.
+- Checkov security gate.
+- Redacted validation screenshots.
+- Documented limitations and outstanding security findings.
+
+The final project should demonstrate practical Cloud Security skills without overstating the deployment or testing scope.
