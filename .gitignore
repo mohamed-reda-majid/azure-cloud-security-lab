@@ -1,0 +1,21 @@
+# Terraform state can contain sensitive data. NEVER commit it.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.pem
+*.pfx
+*.key
+.env
+.env.*
+
+# Keep .terraform.lock.hcl in Git when Terraform creates it.
